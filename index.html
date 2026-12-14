@@ -6,6 +6,7 @@
 <title>Hôtel 5 Truffes — Garde de chiens à Meusnes, près du ZooParc de Beauval</title>
 <meta name="description" content="Garde de chiens en famille chez Corinne à Meusnes (41130), près du ZooParc de Beauval : visitez le zoo ou les châteaux de la Loire pendant que votre toutou se fait chouchouter.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body id="haut">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -68,6 +69,25 @@
 <li><h3>Les châteaux de la Loire</h3>Chenonceau, Cheverny, Chambord… Partez à la découverte des châteaux pendant que votre toutou se repose.</li>
 <li><h3>Le retour</h3>Vous récupérez un chien heureux, câliné et bien reposé. Et vous, des souvenirs plein la tête.</li>
 </ul>
+<div class="carte-bloc">
+<div id="carte" role="region" aria-label="Carte de l’hôtel et des sites à visiter"></div>
+<div><h3>À visiter aux alentours</h3><p class="note">Distances à vol d’oiseau depuis l’hôtel.</p>
+<ul class="sites">
+<li><strong>Musée de la pierre à fusil</strong> <span class="km">sur place</span><br><small>Meusnes, ancienne capitale de la pierre à fusil</small></li>
+<li><strong>Château de Selles-sur-Cher</strong> <span class="km">≈ 5 km</span><br><small>Château au bord du Cher</small></li>
+<li><strong>Château de Saint-Aignan</strong> <span class="km">≈ 10 km</span><br><small>Vue sur le Cher et la vieille ville</small></li>
+<li><strong>ZooParc de Beauval</strong> <span class="km">≈ 11 km</span><br><small>Pandas, girafes, éléphants : une journée entière</small></li>
+<li><strong>Château de Valençay</strong> <span class="km">≈ 11 km</span><br><small>Le château de Talleyrand et son parc</small></li>
+<li><strong>Montrichard Val de Cher</strong> <span class="km">≈ 26 km</span><br><small>Donjon, caves troglodytes</small></li>
+<li><strong>Château de Cheverny</strong> <span class="km">≈ 28 km</span><br><small>Le château qui inspira Moulinsart</small></li>
+<li><strong>Château de Chenonceau</strong> <span class="km">≈ 33 km</span><br><small>Le château des Dames, posé sur le Cher</small></li>
+<li><strong>Domaine de Chaumont-sur-Loire</strong> <span class="km">≈ 35 km</span><br><small>Château et festival des jardins</small></li>
+<li><strong>Château royal de Blois</strong> <span class="km">≈ 39 km</span><br><small>Quatre siècles d’architecture royale</small></li>
+<li><strong>Château de Chambord</strong> <span class="km">≈ 41 km</span><br><small>Le plus grand des châteaux de la Loire</small></li>
+<li><strong>Château du Clos Lucé</strong> <span class="km">≈ 42 km</span><br><small>La dernière demeure de Léonard de Vinci</small></li>
+<li><strong>Château royal d’Amboise</strong> <span class="km">≈ 43 km</span><br><small>Au-dessus de la Loire</small></li>
+</ul></div>
+</div>
 </div></section>
 <section id="galerie" class="wrap bloc" aria-labelledby="titre-galerie"><h2 id="titre-galerie">La <em>galerie</em></h2>
 <ul class="galerie">
@@ -156,5 +176,24 @@ vis.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') montrer(couran
 let x0 = null;
 vis.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 vis.addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) montrer(courant + (d < 0 ? 1 : -1)); x0 = null; });
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+// Carte de la région : l'hôtel en patte dorée, les sites en points rouges.
+if (window.L) {
+  const sites = [["Hôtel 5 Truffes", 47.2508617, 1.4988676, "Chez Corinne", true], ["Musée de la pierre à fusil", 47.2493107, 1.4970036, "Meusnes, ancienne capitale de la pierre à fusil", false], ["Château de Selles-sur-Cher", 47.2741409, 1.5495121, "Château au bord du Cher", false], ["Château de Saint-Aignan", 47.269647, 1.3739738, "Vue sur le Cher et la vieille ville", false], ["ZooParc de Beauval", 47.2464882, 1.34809, "Pandas, girafes, éléphants : une journée entière", false], ["Château de Valençay", 47.15755, 1.5629814, "Le château de Talleyrand et son parc", false], ["Montrichard Val de Cher", 47.3430937, 1.1843175, "Donjon, caves troglodytes", false], ["Château de Cheverny", 47.500231, 1.4580181, "Le château qui inspira Moulinsart", false], ["Château de Chenonceau", 47.3246221, 1.0704175, "Le château des Dames, posé sur le Cher", false], ["Domaine de Chaumont-sur-Loire", 47.479146, 1.1815237, "Château et festival des jardins", false], ["Château royal de Blois", 47.5855886, 1.330242, "Quatre siècles d’architecture royale", false], ["Château de Chambord", 47.6160697, 1.5170502, "Le plus grand des châteaux de la Loire", false], ["Château du Clos Lucé", 47.4103237, 0.992109, "La dernière demeure de Léonard de Vinci", false], ["Château royal d’Amboise", 47.4136291, 0.9859719, "Au-dessus de la Loire", false]];
+  const carte = L.map('carte', { scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; contributeurs OpenStreetMap' }).addTo(carte);
+  const bornes = [];
+  sites.forEach(([nom, lat, lon, texte, maison]) => {
+    const m = maison
+      ? L.marker([lat, lon], { icon: L.divIcon({ className: 'patte', html: '🐾', iconSize: [34, 34] }), zIndexOffset: 1000 })
+      : L.circleMarker([lat, lon], { radius: 8, color: '#fff', weight: 2, fillColor: '#ab1942', fillOpacity: 1 });
+    m.addTo(carte).bindPopup(`<strong>${nom}</strong><br>${texte}`);
+    if (maison) m.bindTooltip('Hôtel 5 Truffes', { permanent: true, direction: 'top', offset: [0, -14] });
+    bornes.push([lat, lon]);
+  });
+  carte.fitBounds(bornes, { padding: [24, 24] });
+}
 </script>
 </body></html>

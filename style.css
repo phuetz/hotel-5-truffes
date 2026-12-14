@@ -113,3 +113,14 @@ footer .credits{font-size:12px;opacity:.75;max-width:900px;margin:0 auto 10px;pa
 .sorties li{position:static;padding:22px;margin:0;background:white;border-radius:14px;box-shadow:0 6px 18px #21140f18}
 .sorties li:before{content:none}
 .sorties h3{color:var(--berry);margin-bottom:8px}
+.carte-bloc{display:grid;gap:24px;margin-top:32px}
+@media(min-width:850px){.carte-bloc{grid-template-columns:1.4fr 1fr;align-items:start}}
+#carte{height:440px;border-radius:14px;box-shadow:0 6px 18px #21140f25;z-index:0}
+.carte-bloc h3{color:var(--berry);margin-bottom:4px}
+.carte-bloc .note{font-size:13px;opacity:.75;margin:0 0 10px}
+.sites{list-style:none;padding:0;margin:0;max-height:400px;overflow:auto}
+.sites li{position:static;padding:8px 0;margin:0;border-bottom:1px solid #21140f18}
+.sites li:before{content:none}
+.sites .km{float:right;color:var(--berry);font-weight:bold;font-size:14px}
+.patte{font-size:26px;line-height:34px;text-align:center;filter:drop-shadow(0 2px 3px #0006)}
+#carte svg{width:auto;height:auto;max-width:none}.sites small{color:#6b5246;font-size:13px}
